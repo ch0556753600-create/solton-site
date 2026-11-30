@@ -89,11 +89,23 @@ img { max-width: 100%; display: block; object-fit: cover; }
   border-bottom-color: var(--border2);
 }
 
-.nav-brand { display: flex; align-items: center; }
+.nav-brand {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  min-width: max-content;
+  white-space: nowrap;
+}
 
 /* ── NAV LOGO ── */
 .solton-nav-logo {
+  display: inline-block;
   direction: ltr !important;
+  writing-mode: horizontal-tb;
+  white-space: nowrap;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  flex: 0 0 auto;
   font-family: var(--flogo);
   font-size: 1.45rem;
   font-weight: 900;
@@ -246,6 +258,7 @@ img { max-width: 100%; display: block; object-fit: cover; }
 .hero-solton-wrap {
   position: relative;
   display: inline-block;
+  max-width: 100%;
   margin-bottom: 32px;
   animation: heroFadeIn 1s var(--ease) .2s both;
 }
@@ -270,6 +283,12 @@ img { max-width: 100%; display: block; object-fit: cover; }
 .hero-solton {
   direction: ltr !important;
   display: block;
+  width: max-content;
+  max-width: 100%;
+  margin-inline: auto;
+  white-space: nowrap;
+  word-break: keep-all;
+  overflow-wrap: normal;
   font-family: var(--flogo);
   font-size: clamp(4.8rem, 14vw, 11rem);
   font-weight: 900;
@@ -1184,7 +1203,10 @@ footer {
 }
 @media (max-width: 500px) {
   .seasons-grid { grid-template-columns: 1fr; }
-  .hero-solton { font-size: clamp(3.8rem, 22vw, 6rem); }
+  .hero-solton {
+    font-size: clamp(2.8rem, 14vw, 4.4rem);
+    letter-spacing: .12em;
+  }
 }
 </style>
 </head>
